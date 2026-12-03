@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt – Lektorat unverbindlich anfragen | Abschlusswerk</title>
+<meta name="description" content="Schreib mir einfach: ein paar Zeilen zu deiner Hausarbeit, Abschlussarbeit oder Dissertation reichen für eine unverbindliche Einschätzung.">
+<link rel="canonical" href="https://lektorat-abschlusswerk.de/kontakt.html">
+<meta name="author" content="Hafssa El-Bouhamouchi">
+<meta name="theme-color" content="#2B4A45">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Abschlusswerk – Lektorat &amp; Coaching">
+<meta property="og:title" content="Kontakt – Lektorat unverbindlich anfragen | Abschlusswerk">
+<meta property="og:description" content="Schreib mir einfach: ein paar Zeilen zu deiner Hausarbeit, Abschlussarbeit oder Dissertation reichen für eine unverbindliche Einschätzung.">
+<meta property="og:url" content="https://lektorat-abschlusswerk.de/kontakt.html">
+<meta property="og:image" content="https://lektorat-abschlusswerk.de/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="innen">
+    <a class="marke" href="index.html" aria-label="Abschlusswerk – zur Startseite">
+      <b>Abschlusswerk</b>
+      <span>Lektorat &amp; Coaching</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <ul class="nav">
+        <li><a href="leistungen.html">Leistungen & Preise</a></li>
+        <li><a href="ueber-mich.html">Über mich</a></li>
+        <li><a href="kontakt.html" class="nav-kontakt" aria-current="page">Kontakt</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="inhalt">
+
+<section class="band hell buehne" aria-labelledby="titel">
+  <div class="innen zwei">
+    <div>
+      <span class="kicker">Kontakt</span>
+      <h1 id="titel">Schreib mir <em>einfach</em>.</h1>
+      <hr class="linie" aria-hidden="true">
+      <p class="lead">Ein paar Zeilen reichen: woran du arbeitest, bis wann und wobei du dir Unterstützung wünschst. Wenn du noch nicht weißt, was du brauchst, ist das völlig in Ordnung, das finden wir gemeinsam heraus.</p>
+      <div class="mailbox" style="margin-top:36px">
+        <span class="kicker" style="margin-bottom:10px">Per E-Mail</span>
+        <p class="adresse"><a href="mailto:lektorat.co@proton.me">lektorat.co@proton.me</a></p>
+        <hr class="linie klein" aria-hidden="true">
+        <span class="kicker" style="margin-bottom:10px">Oder per Instagram</span>
+        <p>Wenn dir eine kurze Nachricht leichter fällt als eine E-Mail, schreib mir an <a href="https://www.instagram.com/lektorat_abschlusswerk/" rel="noopener">@lektorat_abschlusswerk</a>.</p>
+      </div>
+    </div>
+    <div>
+      <!--
+        KONTAKTFORMULAR
+        Standard: Beim Absenden öffnet sich das E-Mail-Programm der Besucherin mit einer
+        vorbereiteten Nachricht an lektorat.co@proton.me. Es werden dabei keine Daten über diese Website
+        übertragen, und den Textauszug kann man direkt anhängen.
+
+        Optional mit Web3Forms (kostenlos, Nachrichten landen direkt im Postfach):
+          1. Auf https://web3forms.com mit lektorat.co@proton.me einen Access Key anfordern.
+          2. Unten bei data-web3forms den Platzhalter DEIN-ACCESS-KEY ersetzen.
+          3. In datenschutz.html den auskommentierten Abschnitt zu Web3Forms einblenden.
+          4. Den Satz unter dem Absende-Knopf anpassen (kein E-Mail-Programm mehr).
+        Hinweis: Im kostenlosen Tarif von Web3Forms sind keine Dateianhänge möglich.
+      -->
+      <form class="formular" id="anfrage" data-web3forms="DEIN-ACCESS-KEY" data-mail="lektorat.co@proton.me" novalidate>
+        <h2 class="sr-only">Anfrageformular</h2>
+        <div class="zeile2">
+          <div class="feld"><label for="f-name">Dein Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="feld"><label for="f-mail">Deine E-Mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="feld"><label for="f-art">Woran arbeitest du? <span class="leise">(optional)</span></label>
+          <select id="f-art" name="art">
+            <option selected value="">Bitte wählen</option>
+            <option>Hausarbeit</option><option>Bachelorarbeit</option><option>Masterarbeit</option>
+            <option>Dissertation</option><option>Etwas anderes</option>
+          </select></div>
+        <div class="feld"><label for="f-text">Deine Nachricht</label>
+          <textarea id="f-text" name="nachricht" required placeholder="Erzähl mir in ein paar Sätzen, wo du gerade stehst und wobei ich dir helfen kann."></textarea></div>
+        <label class="check"><input type="checkbox" name="datenschutz" required> <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden.</span></label>
+        <div>
+          <button class="knopf voll" type="submit">Nachricht vorbereiten <span class="pfeil" aria-hidden="true">→</span></button>
+          <p class="leise" style="margin-top:12px">Nach dem Absenden öffnet sich dein E-Mail-Programm mit deiner Nachricht. Wenn du magst, hängst du dort noch ein paar Seiten deines Textes an.</p>
+          <p class="formular-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band dunkel" aria-labelledby="hilft">
+  <div class="innen zwei">
+    <div>
+      <span class="kicker">Wenn du magst</span>
+      <h2 id="hilft">Was mir bei der Einschätzung <em>hilft</em></h2>
+      <p class="lead" style="margin-top:24px">Nichts davon ist Pflicht. Was fehlt, fragen wir einfach nach.</p>
+    </div>
+    <div>
+      <ul class="fakten"><li><span>Die Arbeit</span><span>Art der Arbeit, Fach und Thema in wenigen Sätzen</span></li><li><span>Der Umfang</span><span>ungefähre Seiten- oder Wortzahl</span></li><li><span>Der Zeitplan</span><span>dein Abgabetermin</span></li><li><span>Ein Auszug</span><span>ein paar zusammenhängende Seiten, am besten als Word-Datei</span></li><li><span>Die Vorgaben</span><span>Hinweise deines Instituts zur Zitierweise, falls du welche hast</span></li></ul>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="fuss">
+  <div class="innen">
+    <a class="marke" href="index.html">
+      <b>Abschlusswerk</b>
+      <span>Lektorat &amp; Coaching</span>
+    </a>
+    <nav aria-label="Fußnavigation">
+      <ul>
+        <li><a href="leistungen.html">Leistungen &amp; Preise</a></li>
+        <li><a href="ueber-mich.html">Über mich</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+        <li><a href="https://www.instagram.com/lektorat_abschlusswerk/" rel="noopener">Instagram</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+      </ul>
+    </nav>
+    <p class="klein">© <span data-jahr>2026</span> Hafssa El-Bouhamouchi · Lektorat, Korrektorat und Schreibcoaching für Hausarbeiten, Abschlussarbeiten und Dissertationen · Diese Website setzt keine Cookies und verwendet kein Tracking.</p>
+  </div>
+</footer>
+<script src="script.js" defer></script>
+</body>
+</html>
