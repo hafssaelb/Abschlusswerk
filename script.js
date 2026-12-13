@@ -11,6 +11,12 @@
     const status = form.querySelector(".formular-status");
     const key = form.dataset.web3forms || "";
     const aktiv = key && key !== "DEIN-ACCESS-KEY";
+    const hinweis = form.querySelector("[data-hinweis]");
+    const knopf = form.querySelector("[data-knopf]");
+    if (!aktiv) {
+      if (hinweis) hinweis.textContent = hinweis.dataset.mailto;
+      if (knopf) knopf.textContent = "Nachricht vorbereiten";
+    }
 
     form.addEventListener("submit", async (ev) => {
       ev.preventDefault();
@@ -20,6 +26,7 @@
         return;
       }
       const d = new FormData(form);
+      if (d.get("botcheck")) return;
       const v = (n) => (d.get(n) || "").toString().trim();
       const betreff = v("art") ? `Anfrage über die Website – ${v("art")}` : "Anfrage über die Website";
       const text = [
@@ -40,17 +47,20 @@
       }
 
       status.textContent = "Wird gesendet …";
+      const btn = form.querySelector("button[type=submit]"); if (btn) btn.disabled = true;
       try {
         const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ access_key: key, subject: betreff, from_name: "Website Abschlusswerk", name: v("name"), email: v("email"), message: text }),
+          body: JSON.stringify({ access_key: key, subject: betreff, from_name: "Website Abschlusswerk", name: v("name"), email: v("email"), replyto: v("email"), message: text, botcheck: false }),
         });
         const out = await res.json();
         if (!out.success) throw new Error(out.message || "Fehler");
         form.reset();
-        status.textContent = "Danke! Deine Anfrage ist angekommen, ich melde mich in der Regel innerhalb weniger Tage.";
+        status.textContent = "Danke für deine Nachricht! Sie ist bei mir angekommen, und ich melde mich so bald wie möglich bei dir.";
+        if (btn) btn.disabled = false;
       } catch (e) {
+        if (btn) btn.disabled = false;
         status.textContent = `Das hat leider nicht geklappt. Schreib mir bitte direkt an ${form.dataset.mail}.`;
       }
     });

@@ -31,7 +31,7 @@
     </a>
     <nav aria-label="Hauptnavigation">
       <ul class="nav">
-        <li><a href="leistungen.html">Leistungen & Preise</a></li>
+        <li><a href="leistungen.html">Leistungen</a></li>
         <li><a href="ueber-mich.html">Über mich</a></li>
         <li><a href="kontakt.html" class="nav-kontakt" aria-current="page">Kontakt</a></li>
       </ul>
@@ -43,9 +43,7 @@
 <section class="band hell buehne" aria-labelledby="titel">
   <div class="innen zwei">
     <div>
-      <span class="kicker">Kontakt</span>
-      <h1 id="titel">Schreib mir <em>einfach</em>.</h1>
-      <hr class="linie" aria-hidden="true">
+      <h1 id="titel">Schreib mir einfach.</h1>
       <p class="lead">Ein paar Zeilen reichen: woran du arbeitest, bis wann und wobei du dir Unterstützung wünschst. Wenn du noch nicht weißt, was du brauchst, ist das völlig in Ordnung, das finden wir gemeinsam heraus.</p>
       <div class="mailbox" style="margin-top:36px">
         <span class="kicker" style="margin-bottom:10px">Per E-Mail</span>
@@ -57,20 +55,13 @@
     </div>
     <div>
       <!--
-        KONTAKTFORMULAR
-        Standard: Beim Absenden öffnet sich das E-Mail-Programm der Besucherin mit einer
-        vorbereiteten Nachricht an lektorat.co@proton.me. Es werden dabei keine Daten über diese Website
-        übertragen, und den Textauszug kann man direkt anhängen.
-
-        Optional mit Web3Forms (kostenlos, Nachrichten landen direkt im Postfach):
-          1. Auf https://web3forms.com mit lektorat.co@proton.me einen Access Key anfordern.
-          2. Unten bei data-web3forms den Platzhalter DEIN-ACCESS-KEY ersetzen.
-          3. In datenschutz.html den auskommentierten Abschnitt zu Web3Forms einblenden.
-          4. Den Satz unter dem Absende-Knopf anpassen (kein E-Mail-Programm mehr).
-        Hinweis: Im kostenlosen Tarif von Web3Forms sind keine Dateianhänge möglich.
+        KONTAKTFORMULAR: Beim Absenden öffnet sich das E-Mail-Programm der Besucherin
+        mit einer vorbereiteten Nachricht an lektorat.co@proton.me. Es läuft kein Dienst außer GitHub;
+        über die Website selbst werden keine Daten übertragen.
       -->
-      <form class="formular" id="anfrage" data-web3forms="DEIN-ACCESS-KEY" data-mail="lektorat.co@proton.me" novalidate>
-        <h2 class="sr-only">Anfrageformular</h2>
+      <form class="formular" id="anfrage" data-mail="lektorat.co@proton.me" novalidate>
+        <h2 class="sr-only">Kontaktformular</h2>
+        <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="zeile2">
           <div class="feld"><label for="f-name">Dein Name</label><input id="f-name" name="name" autocomplete="name" required></div>
           <div class="feld"><label for="f-mail">Deine E-Mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
@@ -83,10 +74,12 @@
           </select></div>
         <div class="feld"><label for="f-text">Deine Nachricht</label>
           <textarea id="f-text" name="nachricht" required placeholder="Erzähl mir in ein paar Sätzen, wo du gerade stehst und wobei ich dir helfen kann."></textarea></div>
-        <label class="check"><input type="checkbox" name="datenschutz" required> <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden.</span></label>
+        <label class="check"><input type="checkbox" name="datenschutz" required> <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet.</span></label>
         <div>
-          <button class="knopf voll" type="submit">Nachricht vorbereiten <span class="pfeil" aria-hidden="true">→</span></button>
-          <p class="leise" style="margin-top:12px">Nach dem Absenden öffnet sich dein E-Mail-Programm mit deiner Nachricht. Wenn du magst, hängst du dort noch ein paar Seiten deines Textes an.</p>
+          <button class="knopf voll" type="submit"><span data-knopf>Nachricht vorbereiten</span> <span class="pfeil" aria-hidden="true">→</span></button>
+          <p class="leise" style="margin-top:12px" data-hinweis
+             data-direkt="Deine Nachricht kommt direkt bei mir an. Einen Textauszug kannst du mir danach einfach per E-Mail schicken."
+             data-mailto="Nach dem Absenden öffnet sich dein E-Mail-Programm mit deiner Nachricht. Wenn du magst, hängst du dort noch ein paar Seiten deines Textes an.">Nach dem Absenden öffnet sich dein E-Mail-Programm mit deiner Nachricht. Wenn du magst, hängst du dort noch ein paar Seiten deines Textes an.</p>
           <p class="formular-status" role="status" aria-live="polite"></p>
         </div>
       </form>
@@ -97,8 +90,7 @@
 <section class="band dunkel" aria-labelledby="hilft">
   <div class="innen zwei">
     <div>
-      <span class="kicker">Wenn du magst</span>
-      <h2 id="hilft">Was mir bei der Einschätzung <em>hilft</em></h2>
+      <h2 id="hilft">Was mir bei der Einschätzung hilft</h2>
       <p class="lead" style="margin-top:24px">Nichts davon ist Pflicht. Was fehlt, fragen wir einfach nach.</p>
     </div>
     <div>
@@ -115,7 +107,7 @@
     </a>
     <nav aria-label="Fußnavigation">
       <ul>
-        <li><a href="leistungen.html">Leistungen &amp; Preise</a></li>
+        <li><a href="leistungen.html">Leistungen</a></li>
         <li><a href="ueber-mich.html">Über mich</a></li>
         <li><a href="kontakt.html">Kontakt</a></li>
         <li><a href="https://www.instagram.com/lektorat_abschlusswerk/" rel="noopener">Instagram</a></li>
