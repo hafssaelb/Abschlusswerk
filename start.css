@@ -239,8 +239,8 @@ h1, h2 { font-weight: 600; }
 
 /* Liste ohne Icons */
 .liste { display: block; }
-.liste li { display: block; padding: 16px 0; border-top: 1px solid rgba(32, 32, 29, .12); font: 400 22px/1.4 var(--serif); transform: none !important; }
-.liste svg { display: none; }
+.liste li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 18px; align-items: center; padding: 16px 0; border-top: 1px solid rgba(32, 32, 29, .12); font: 400 22px/1.4 var(--serif); transform: none !important; }
+.liste svg { display: block; width: 40px; height: 40px; }
 
 @media (max-width: 900px) {
   .karte, .karte.gross, .karte.breit, .karte.versetzt { grid-template-columns: minmax(0, 1fr); }
