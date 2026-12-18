@@ -670,3 +670,48 @@ body { background: var(--papier); }
 .dunkel .knopf.voll { background: var(--ton); color: #fff; }
 .dunkel .knopf.voll:hover { background: var(--ton-text); }
 h1 { overflow-wrap: break-word; hyphens: manual; }
+
+/* ===== Buch-Look (Dez. 2026): weniger Vorlage, mehr Satzspiegel ===== */
+@font-face { font-family: "Literata"; src: url("fonts/literata.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("fonts/literata-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Work Sans"; src: url("fonts/work-sans.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+:root { --serif: "Literata", Georgia, serif; --sans: "Work Sans", system-ui, sans-serif; }
+body { font-family: var(--serif); font-size: 18px; line-height: 1.7; }
+h1, h2, h3, .hand, .unterschrift .name, .geschichte blockquote p, .geschichte cite, .geschichte .zeichen { font-variation-settings: normal; letter-spacing: -.005em; }
+h1, h2 { font-weight: 600; }
+.nav, .knopf, .textlink, .marke span, .fuss, .oder, .leise, .rand, .vergleich th, .vergleich td, input, select, textarea, label, button { font-family: var(--sans); }
+.label, .kicker { font: italic 400 17px/1.3 var(--serif); letter-spacing: 0; text-transform: none; color: var(--leinen, #6A6458); }
+.marke span { letter-spacing: .04em; text-transform: none; font-size: 13px; }
+
+/* ruhige Flächen statt Farbbänder */
+.band.dunkel, .band.warm, .angebote { background: var(--papier); }
+.band + .band { border-top: 1px solid rgba(32, 32, 29, .12); }
+.schluss { background: var(--papier); color: var(--tinte); border-top: 1px solid rgba(32, 32, 29, .12); }
+.schluss .oder, .schluss .oder a, .unterschrift span { color: var(--leinen); }
+.unterschrift .name { color: var(--ton); }
+.sprung a + a::before { content: none; }
+.sprung a { padding-right: 18px; }
+
+/* Angebote als ruhige Liste statt Karten */
+.karten { display: block; }
+.karte, .karte.gross, .karte.breit, .karte.versetzt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); grid-auto-flow: dense; column-gap: 48px; row-gap: 6px; background: none; color: inherit; border: 0; border-top: 1px solid rgba(32, 32, 29, .16); padding: 34px 0; margin: 0; box-shadow: none; }
+.karte.breit > div { display: contents; }
+.karte > .label, .karte h3, .karte.breit > div > .label, .karte.breit h3 { grid-column: 1; }
+.karte > p, .karte > a, .karte.breit > div > p, .karte.breit > a { grid-column: 2; }
+.karte h3, .karte.gross h3 { font-size: 30px; }
+.karte p, .karte.gross p { font-size: 18px; }
+.karte.gross .label { color: var(--leinen); }
+.karte .knopf, .karte.gross .knopf.hell { background: none; color: var(--tinte); padding: 0 0 2px; border-bottom: 1.5px solid var(--ton); border-radius: 0; font-size: 16px; justify-self: start; align-self: start; margin-top: 8px; }
+.karte .textlink { justify-self: start; align-self: start; margin-top: 8px; }
+
+/* Liste ohne Icons */
+.liste { display: block; }
+.liste li { display: block; padding: 16px 0; border-top: 1px solid rgba(32, 32, 29, .12); font: 400 22px/1.4 var(--serif); transform: none !important; }
+.liste svg { display: none; }
+
+@media (max-width: 900px) {
+  .karte, .karte.gross, .karte.breit, .karte.versetzt { grid-template-columns: minmax(0, 1fr); }
+  .karte > *, .karte.breit > div > * { grid-column: 1 !important; }
+}
+@media (max-width: 640px) { body { font-size: 17px; } .liste li { font-size: 19px; } }
+.vergleich tbody th { text-transform: none; letter-spacing: 0; font: italic 400 16px/1.4 var(--serif); }
