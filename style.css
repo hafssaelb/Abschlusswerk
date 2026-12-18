@@ -656,3 +656,17 @@ h2 { margin-bottom: 18px; }
 .start .innen:not(:has(.foto)) { grid-template-columns: minmax(0, 1fr); }
 .start .innen:not(:has(.foto)) .start-text { max-width: 820px; }
 .foto .rahmen { background: none; }
+
+
+/* ---------- Angleichung an die neue Startseite (Dezember 2026) ---------- */
+:root { --papier: #F8F5EF; }
+body { background: var(--papier); }
+.kopf { background: rgba(248, 245, 239, .96); }
+.knopf, .nav a.nav-kontakt { border-radius: 3px; }
+.nav a.nav-kontakt { background: var(--ton); color: #fff; }
+.nav a.nav-kontakt:hover { background: var(--ton-text); }
+.knopf.voll, .probe .knopf.voll { background: var(--ton); color: #fff; }
+.knopf.voll:hover, .probe .knopf.voll:hover { background: var(--ton-text); }
+.dunkel .knopf.voll { background: var(--ton); color: #fff; }
+.dunkel .knopf.voll:hover { background: var(--ton-text); }
+h1 { overflow-wrap: break-word; hyphens: manual; }
