@@ -15,7 +15,7 @@
     const knopf = form.querySelector("[data-knopf]");
     if (!aktiv) {
       if (hinweis) hinweis.textContent = hinweis.dataset.mailto;
-      if (knopf) knopf.textContent = "Nachricht vorbereiten";
+      if (knopf) knopf.textContent = "Nachricht absenden";
     }
 
     // Vorbereitete Nachricht oder Adresse in die Zwischenablage legen
