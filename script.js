@@ -4,7 +4,7 @@
   const jahr = String(new Date().getFullYear());
   document.querySelectorAll("[data-jahr]").forEach((el) => { el.textContent = jahr; });
 
-  // Anfrageformular: ohne Web3Forms-Key wird eine E-Mail vorbereitet (mailto),
+  // Anfrageformular: ohne Web3Forms-Key wird die Nachricht vorbereitet (kopieren oder mailto),
   // mit Key wird direkt an Web3Forms gesendet. Anleitung siehe Kommentar in kontakt.html.
   const form = document.getElementById("anfrage");
   if (form) {
@@ -17,6 +17,25 @@
       if (hinweis) hinweis.textContent = hinweis.dataset.mailto;
       if (knopf) knopf.textContent = "Nachricht vorbereiten";
     }
+
+    // Vorbereitete Nachricht oder Adresse in die Zwischenablage legen
+    form.querySelectorAll("[data-kopieren]").forEach((b) => b.addEventListener("click", async () => {
+      const fertig = document.getElementById("f-fertig");
+      const meldung = form.querySelector("[data-kopiert]");
+      const adresse = b.dataset.kopieren === "adresse";
+      try {
+        await navigator.clipboard.writeText(adresse ? form.dataset.mail : fertig.value);
+        meldung.textContent = adresse ? "Adresse kopiert." : `Nachricht kopiert. Jetzt nur noch einfügen und an ${form.dataset.mail} schicken.`;
+      } catch (e) {
+        if (!adresse) { fertig.focus(); fertig.select(); }
+        meldung.textContent = adresse ? `Bitte von Hand kopieren: ${form.dataset.mail}` : "Das Kopieren hat nicht geklappt. Der Text ist markiert, du kannst ihn von Hand kopieren.";
+      }
+    }));
+
+    // Ändert sich das Formular, ist die vorbereitete Nachricht veraltet
+    form.addEventListener("input", (ev) => {
+      if (ev.target.id !== "f-fertig") form.querySelector("[data-versand]").hidden = true;
+    });
 
     form.addEventListener("submit", async (ev) => {
       ev.preventDefault();
@@ -41,8 +60,15 @@
 
       if (!aktiv) {
         const ziel = form.dataset.mail;
-        window.location.href = `mailto:${ziel}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(text + "\n\n(Wenn du magst, häng hier ein paar Seiten deines Textes an.)")}`;
-        status.textContent = `Dein E-Mail-Programm sollte sich jetzt öffnen. Falls nicht, schreib einfach direkt an ${ziel}.`;
+        const kasten = form.querySelector("[data-versand]");
+        const fertig = document.getElementById("f-fertig");
+        fertig.value = text;
+        kasten.querySelector("[data-mailapp]").href = `mailto:${ziel}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(text + "\n\n(Wenn du magst, häng hier ein paar Seiten deines Textes an.)")}`;
+        kasten.querySelector("[data-kopiert]").textContent = "";
+        status.textContent = "";
+        kasten.hidden = false;
+        kasten.focus({ preventScroll: true });
+        kasten.scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
 

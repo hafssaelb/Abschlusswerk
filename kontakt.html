@@ -58,8 +58,8 @@
     </div>
     <div>
       <!--
-        KONTAKTFORMULAR: Beim Absenden öffnet sich das E-Mail-Programm der Besucherin
-        mit einer vorbereiteten Nachricht an lektorat.co@proton.me. Es läuft kein Dienst außer GitHub;
+        KONTAKTFORMULAR: Beim Absenden wird die Nachricht im Browser vorbereitet. Die Besucherin
+        kopiert sie oder öffnet sie in ihrer Mail-App und schickt sie selbst an lektorat.co@proton.me. Es läuft kein Dienst außer GitHub;
         über die Website selbst werden keine Daten übertragen.
       -->
       <form class="formular" id="anfrage" data-mail="lektorat.co@proton.me" novalidate>
@@ -82,8 +82,20 @@
           <button class="knopf voll" type="submit"><span data-knopf>Nachricht vorbereiten</span> <span class="pfeil" aria-hidden="true">→</span></button>
           <p class="leise" style="margin-top:12px" data-hinweis
              data-direkt="Deine Nachricht kommt direkt bei mir an. Einen Textauszug kannst du mir danach einfach per E-Mail schicken."
-             data-mailto="Nach dem Absenden öffnet sich dein E-Mail-Programm mit deiner Nachricht. Wenn du magst, hängst du dort noch ein paar Seiten deines Textes an.">Nach dem Absenden öffnet sich dein E-Mail-Programm mit deiner Nachricht. Wenn du magst, hängst du dort noch ein paar Seiten deines Textes an.</p>
+             data-mailto="Im nächsten Schritt kopierst du deine Nachricht oder öffnest sie in deiner Mail-App. Verschickt wird sie erst, wenn du sie selbst absendest.">Im nächsten Schritt kopierst du deine Nachricht oder öffnest sie in deiner Mail-App. Verschickt wird sie erst, wenn du sie selbst absendest.</p>
           <p class="formular-status" role="status" aria-live="polite"></p>
+          <div class="versand" data-versand tabindex="-1" hidden>
+            <p><strong>Deine Nachricht ist vorbereitet, aber noch nicht verschickt.</strong> Kopier sie und schick sie mir an <strong>lektorat.co@proton.me</strong>, oder öffne sie direkt in deiner Mail-App.</p>
+            <label class="sr-only" for="f-fertig">Deine vorbereitete Nachricht</label>
+            <textarea id="f-fertig" readonly rows="8"></textarea>
+            <div class="versand-knoepfe">
+              <button class="knopf voll" type="button" data-kopieren="text">Nachricht kopieren</button>
+              <button class="knopf rand" type="button" data-kopieren="adresse">Adresse kopieren</button>
+              <a class="knopf rand" data-mailapp href="mailto:lektorat.co@proton.me">Mail-App öffnen</a>
+            </div>
+            <p class="leise">Oder füg die kopierte Nachricht bei Instagram ein: <a href="https://www.instagram.com/lektorat_abschlusswerk/" rel="noopener">@lektorat_abschlusswerk</a>.</p>
+            <p class="formular-status" role="status" aria-live="polite" data-kopiert></p>
+          </div>
         </div>
       </form>
     </div>

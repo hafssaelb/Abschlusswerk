@@ -325,6 +325,12 @@ em.akzent, h1 em, h2 em, h3 em, .gross em {
 .check { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; }
 .check input { width: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: var(--petrol); }
 .formular-status { font-size: 15px; min-height: 1.5em; }
+.versand { background: var(--papier); border: 1.5px solid var(--petrol); border-radius: 3px; padding: 20px; display: grid; gap: 16px; scroll-margin-top: 90px; }
+.versand[hidden] { display: none; }
+.versand:focus { outline: none; }
+.versand textarea { width: 100%; font: 400 15px/1.5 var(--sans); color: var(--tinte); background: #fff; border: 1px solid rgba(32, 32, 29, .28); border-radius: 3px; padding: 12px; resize: vertical; }
+.versand-knoepfe { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 600px) { .versand-knoepfe .knopf { width: 100%; } }
 .mailbox {
   background: var(--papier); border: 1px solid rgba(32, 32, 29, .14); padding: clamp(24px, 3vw, 36px); border-radius: 3px;
 }
